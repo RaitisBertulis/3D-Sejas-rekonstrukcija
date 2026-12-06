@@ -31,6 +31,34 @@ Nepieciešami arī MICA apmācītie svari, FLAME2020 modelis un InsightFace mode
 
 Lai nodrošinātu saderību ar RTX 5070 Ti, izmantota jaunāka PyTorch versija un labota `chumpy` bibliotēka. Divos MICA koda failos `torch.load()` izsaukumiem pievienots `weights_only=False` (tikai uzticamiem modeļu failiem). Vairāk nekas cits mainīts / labots netika no koda.
 
+### Instalēšanas komandas
+
+Ubuntu 22.04 (WSL2) vidē:
+
+```bash
+git clone https://github.com/Zielon/MICA.git
+cd MICA
+
+python3 -m venv ../mica-venv
+source ../mica-venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
+
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r ../requirements-installed.txt
+git apply ../mica-changes.patch
+```
+
+Komandas paredz, ka MICA mape atrodas blakus failiem `requirements-installed.txt` un `mica-changes.patch`.
+
+Nepieciešamie modeļi jāievieto šādās vietās:
+
+- `MICA/data/pretrained/mica.tar` — MICA apmācītais modelis.
+- `MICA/data/FLAME2020/` — FLAME2020 modeļa faili.
+- `~/.insightface/models/` — `antelopev2` un `buffalo_l`.
+
+Modeļus iegūst no oriģinālā MICA projekta instrukcijās norādītajiem avotiem. Rekonstrukcijas palaišanas komandas norādītas nākamajā README sadaļā.
+
 ## Papildu instalēšanas informācija
 
 Projekts lejupielādēts ar git clone https://github.com/Zielon/MICA.git. Izveidota Python virtuālā vide (venv), kurā instalētas nepieciešamās bibliotēkas. Izmantoto atkarību versijas saglabātas failā requirements-installed.txt.
@@ -66,7 +94,7 @@ Abos modeļos skaidri redzama galvas pamatforma, deguns, lūpas, zods, žokļa l
 
 Pretskata un profila rekonstrukcijas ir diezgan līdzīgas. Pretskata attēlā modelim ir pieejama informācija par abām sejas pusēm, savukārt profilā viena puse nav redzama. Tāpēc profila rekonstrukcijā lielāka daļa sejas ģeometrijas ir atkarīga no modeļa prognozēm.
 
-Salīdzinot abu attēlu frontālos skatus, var redzēt, ka modelī, kurš tika veidots no priekšējā skata, galvas izmērs ir mazāks, kamēr no sānskata - tas ir lielāks (platāka galvas augšējā daļa). Tas bija sagaidāms, ņemot vērā, ka profila skats pats par sevi labāk redzēja priekšu, kamēr no sāna modelim vēl bija jāsaprot dziļums, kādā jāatēlo.
+Salīdzinot abu attēlu frontālos skatus, var redzēt, ka modelī, kurš tika veidots no priekšējā skata, galvas izmērs ir mazāks, kamēr no sānskata - tas ir lielāks (platāka galvas augšējā daļa). Atšķirību varētu ietekmēt ievades poza, attēlu mērogs un modeļa prognozētā ģeometrija.
 
 Arī galvas aizmugure nevienā ievades attēlā nav pilnībā novērojama, tāpēc tās forma tiek prognozēta, izmantojot iepriekš apmācīto modeli.
 
