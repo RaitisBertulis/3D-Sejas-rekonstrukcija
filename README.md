@@ -59,12 +59,6 @@ Nepieciešamie modeļi jāievieto šādās vietās:
 
 Modeļus iegūst no oriģinālā MICA projekta instrukcijās norādītajiem avotiem. Rekonstrukcijas palaišanas komandas norādītas nākamajā README sadaļā.
 
-## Papildu instalēšanas informācija
-
-Projekts lejupielādēts ar git clone https://github.com/Zielon/MICA.git. Izveidota Python virtuālā vide (venv), kurā instalētas nepieciešamās bibliotēkas. Izmantoto atkarību versijas saglabātas failā requirements-installed.txt.
-
-Nepieciešamo modeļu lejupielāde un izvietošana aprakstīta sākotnējā MICA GitHub projektā (minēts arī sadaļā Instalēšana).
-
 ## Programmas palaišana
 
 Pretskata rekonstrukcija:
