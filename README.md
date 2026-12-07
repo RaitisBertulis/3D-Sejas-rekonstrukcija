@@ -4,7 +4,8 @@
 Iegūt 3D sejas modeli no viena 2D fotoattēla, izmantojot gatavu rekonstrukcijas metodi.
 
 ## Izvēlētā metode
-Izmantota **MICA** metode, jo tā rekonstruē individuālo sejas 3D ģeometriju.
+
+Izmantota **MICA** metode, jo tā koncentrējas uz individuālās sejas 3D ģeometrijas un proporciju rekonstrukciju. Metodei ir pieejams gatavs, iepriekš apmācīts modelis, kas ļauj iegūt 3D rezultātus `.obj` un `.ply` formātā bez papildu apmācības.
 
 Oriģinālais projekts: https://github.com/Zielon/MICA
 
