@@ -36,8 +36,8 @@ Lai nodrošinātu saderību ar RTX 5070 Ti, izmantota jaunāka PyTorch versija u
 Ubuntu 22.04 (WSL2) vidē:
 
 ```bash
-git clone https://github.com/Zielon/MICA.git
-cd MICA
+git clone --recurse-submodules https://github.com/RaitisBertulis/3D-Sejas-rekonstrukcija.git
+cd 3D-Sejas-rekonstrukcija/MICA
 
 python3 -m venv ../mica-venv
 source ../mica-venv/bin/activate
